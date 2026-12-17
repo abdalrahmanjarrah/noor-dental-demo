@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة النور لطب الأسنان — نموذج تجريبي</title>
+<meta name="description" content="عيادة النور لطب الأسنان — الخدمات، أوقات الدوام، وحجز موعد عبر واتساب.">
+<meta name="theme-color" content="#14594A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F4EE; --card:#FFFFFF; --ink:#13231F; --muted:#5B6B65;
+    --line:#E4DDD1; --brand:#14594A; --brand-2:#1F7A63; --soft:#E6F0EA;
+    --cream:#F7F4EE; --closed:#B42318; --radius:20px;
+    --shadow:0 18px 45px -18px rgba(19,35,31,.28);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; font-family:"Readex Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  svg{display:block}
+  .wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+  .icon{width:1.25em;height:1.25em;flex:none}
+
+  /* demo strip */
+  .demo-bar{background:#EFE8DB;color:#5A4E3A;text-align:center;font-size:.82rem;padding:.45rem 1rem;border-bottom:1px solid var(--line)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:74px}
+  .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+  .logo{width:44px;height:44px;border-radius:14px;background:var(--brand);color:var(--cream);display:grid;place-items:center;flex:none}
+  .logo svg{width:24px;height:24px}
+  .brand strong{display:block;font-size:1.08rem;font-weight:700;line-height:1.3}
+  .brand small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}
+  nav.links{display:flex;gap:1.75rem}
+  nav.links a{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:500;padding:.35rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+  nav.links a:hover,nav.links a:focus-visible{color:var(--brand);border-color:var(--brand)}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.7rem 1.4rem;border-radius:999px;font-weight:600;font-size:.98rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:background .2s,color .2s,border-color .2s,transform .2s}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-2);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;border-color:#CFC6B6;color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .btn-light{background:var(--cream);color:var(--brand)}
+  .btn-light:hover{background:#fff}
+  .btn-sm{min-height:42px;padding:.5rem 1.1rem;font-size:.9rem}
+  .btn:focus-visible,a:focus-visible{outline:3px solid #7BBFA9;outline-offset:3px;border-radius:999px}
+  .btn svg{width:1.15em;height:1.15em}
+
+  /* hero */
+  .hero{padding-block:clamp(2.5rem,6vw,4.75rem) clamp(2rem,4vw,3rem);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:var(--soft);color:var(--brand);font-size:.82rem;font-weight:600;padding:.4rem .9rem;border-radius:999px;margin-bottom:1.3rem}
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand)}
+  .hero h1{font-size:clamp(2.15rem,5vw,3.5rem);line-height:1.28;letter-spacing:-.01em;margin:0 0 1.1rem;font-weight:700}
+  .hero h1 em{font-style:normal;color:var(--brand);position:relative;white-space:nowrap}
+  .hero h1 em::after{content:"";position:absolute;inset-inline:0;bottom:.08em;height:.22em;background:#D9E8DF;border-radius:99px;z-index:-1}
+  .hero p{color:var(--muted);font-size:1.06rem;margin:0 0 1.8rem;max-width:44ch;font-weight:300}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.75rem}
+  .trust-row{display:flex;flex-wrap:wrap;gap:1rem 1.8rem;margin-top:2.1rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+  .trust-item{display:flex;align-items:center;gap:.65rem}
+  .trust-item .chip{width:38px;height:38px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;flex:none}
+  .trust-item b{display:block;font-size:.9rem;font-weight:600;line-height:1.35}
+  .trust-item span{display:block;font-size:.8rem;color:var(--muted);line-height:1.35}
+
+  .hero-visual{position:relative}
+  .visual-main{position:relative;background:linear-gradient(155deg,var(--brand-2),#0B3A2F 70%);border-radius:32px;aspect-ratio:1/1.02;display:grid;place-items:center;overflow:hidden;box-shadow:var(--shadow)}
+  .visual-main > svg.tooth{width:48%;height:auto;color:var(--cream);opacity:.96;position:relative;z-index:1}
+  .visual-main .rings{position:absolute;inset:0;width:100%;height:100%;color:#fff;opacity:.14}
+  .float-card{position:absolute;background:#fff;border-radius:16px;padding:.75rem .95rem;display:flex;align-items:center;gap:.65rem;box-shadow:0 12px 30px -12px rgba(19,35,31,.35);border:1px solid var(--line);z-index:2}
+  .float-card .chip{width:36px;height:36px;border-radius:10px;background:var(--soft);color:var(--brand);display:grid;place-items:center;flex:none}
+  .float-card b{display:block;font-size:.82rem;line-height:1.35;font-weight:600}
+  .float-card span{display:block;font-size:.74rem;color:var(--muted);line-height:1.35}
+  .fc-hours{inset-inline-start:-14px;bottom:26px}
+  .fc-rating{inset-inline-end:-12px;top:26px}
+
+
+  /* stats */
+  .stats{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.5rem 1rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+  .stat b{display:block;font-size:clamp(1.4rem,2.5vw,1.85rem);color:var(--brand);font-weight:700;line-height:1.3}
+  .stat span{font-size:.84rem;color:var(--muted)}
+
+  /* sections */
+  section{scroll-margin-top:90px}
+  .section-pad{padding-block:clamp(3rem,7vw,5rem)}
+  .sec-head{max-width:620px;margin-bottom:clamp(1.8rem,4vw,2.6rem)}
+  .sec-kicker{font-size:.8rem;font-weight:600;color:var(--brand-2);letter-spacing:.04em;margin:0 0 .5rem}
+  .sec-head h2{font-size:clamp(1.65rem,3.4vw,2.4rem);line-height:1.35;margin:0 0 .6rem;font-weight:700}
+  .sec-head p{margin:0;color:var(--muted);font-weight:300}
+
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+  .svc:hover{transform:translateY(-3px);border-color:#BFD6CB;box-shadow:0 14px 30px -20px rgba(19,35,31,.35)}
+  .svc .ico{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--brand);display:grid;place-items:center;margin-bottom:1rem}
+  .svc .ico svg{width:24px;height:24px}
+  .svc h3{margin:0 0 .35rem;font-size:1.08rem;font-weight:600}
+  .svc p{margin:0;color:var(--muted);font-size:.9rem;font-weight:300;line-height:1.7}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:step}
+  .step{background:transparent;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;position:relative}
+  .step-num{width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem;margin-bottom:1rem}
+  .step h3{margin:0 0 .35rem;font-size:1.05rem;font-weight:600}
+  .step p{margin:0;color:var(--muted);font-size:.9rem;font-weight:300;line-height:1.7}
+
+  /* hours + contact */
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(1.4rem,3vw,2rem)}
+  .panel h3{margin:0 0 1.1rem;font-size:1.2rem;font-weight:600;display:flex;align-items:center;gap:.6rem}
+  .panel h3 svg{width:22px;height:22px;color:var(--brand)}
+  .hours-table{width:100%;border-collapse:collapse}
+  .hours-table td{padding:.65rem 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+  .hours-table tr:last-child td{border-bottom:0}
+  .hours-table td:first-child{color:var(--muted)}
+  .hours-table td:last-child{text-align:end;font-weight:500}
+  .hours-table td.closed{color:var(--closed)}
+  .note{margin:1rem 0 0;font-size:.82rem;color:var(--muted);font-weight:300}
+  .contact-row{display:flex;align-items:flex-start;gap:.8rem;padding:.75rem 0;border-bottom:1px dashed var(--line)}
+  .contact-row:last-of-type{border-bottom:0}
+  .contact-row .chip{width:38px;height:38px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;flex:none}
+  .contact-row b{display:block;font-size:.9rem;font-weight:600;line-height:1.45}
+  .contact-row span{display:block;font-size:.84rem;color:var(--muted);line-height:1.55}
+  .contact-row a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+
+  /* final cta */
+  .final{position:relative;overflow:hidden;background:linear-gradient(140deg,var(--brand-2),#0B3A2F 75%);color:#fff;border-radius:28px;padding:clamp(1.8rem,4.5vw,3.2rem);display:flex;align-items:center;justify-content:space-between;gap:1.5rem 2rem;flex-wrap:wrap}
+  .final h2{margin:0 0 .4rem;font-size:clamp(1.4rem,3vw,2.1rem);font-weight:700}
+  .final p{margin:0;color:#CFE2DA;font-weight:300}
+  .final .deco{position:absolute;inset-inline-start:-40px;bottom:-70px;width:260px;height:260px;color:#fff;opacity:.08;transform:rotate(-12deg);pointer-events:none}
+  .final > *{position:relative;z-index:1}
+
+  footer{padding:2rem 0 2.5rem;color:var(--muted);font-size:.84rem;border-top:1px solid var(--line);margin-top:clamp(2.5rem,6vw,4rem)}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.5rem;align-items:center}
+  .foot a{color:var(--muted);text-decoration:none}
+  .foot a:hover{color:var(--brand)}
+
+  /* sticky mobile CTA */
+  .mobile-cta{display:none}
+
+  /* reveal */
+  .js .reveal{opacity:1;transform:none}
+  @media (prefers-reduced-motion: no-preference){
+    .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+    .js .reveal.in{opacity:1;transform:none}
+  }
+
+  @media (max-width:900px){
+    nav.links{display:none}
+    .hero{grid-template-columns:1fr;gap:2.5rem}
+    .hero-visual{max-width:480px;width:100%;margin-inline:auto}
+    .svc-grid,.steps{grid-template-columns:1fr 1fr}
+    .info-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+    .wrap{width:min(1120px,100% - 2rem)}
+    .svc-grid,.steps{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr;padding:1.25rem .75rem}
+    .fc-hours{inset-inline-start:8px;bottom:12px}
+    .fc-rating{inset-inline-end:8px;top:12px}
+    .visual-main{aspect-ratio:1/1}
+    .mobile-cta{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:30;background:rgba(247,244,238,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom))}
+    .mobile-cta .btn{width:100%}
+  }
+  @media (max-width:420px){
+    .trust-row{gap:.9rem 1.2rem}
+    .float-card{padding:.6rem .75rem}
+    .float-card b{font-size:.76rem}
+    .float-card span{font-size:.7rem}
+  }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-tooth" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 11c-5.4 0-8.2 2.7-12.5 2.7C13 13.7 8 18.6 8 27.2c0 6.3 2.7 9.7 4.6 15.4 1.6 4.7 2.3 10.9 5.9 10.9 3.3 0 3.3-5.8 4.1-10.1.7-3.6 2.1-6.2 4-6.2 1.6 0 2.9 1.3 3.4 4.2 1 5.4 1.7 12.1 5 12.1 3.5 0 4.3-6.3 5.9-11 1.9-5.7 4.6-9.1 4.6-15.4 0-8.6-5-13.5-11.5-13.5C40.2 13.7 37.4 11 32 11Z"/>
+      <path d="M26 23c2-1.5 4.5-1.5 6.5-.5"/>
+    </symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.96L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.34-2 1.42-.53.08-1.2.11-1.94-.12-.45-.14-1.03-.33-1.77-.65-3.11-1.34-5.14-4.48-5.3-4.69-.15-.2-1.27-1.69-1.27-3.22 0-1.53.8-2.29 1.08-2.6.28-.31.61-.39.82-.39.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.86 2.08.94 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.32 2.38 1.47.3.15.47.13.64-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 16v4M17 18h4"/></symbol>
+    <symbol id="i-braces" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/><rect x="6" y="5" width="4" height="6" rx="1"/><rect x="14" y="5" width="4" height="6" rx="1"/><rect x="6" y="13" width="4" height="6" rx="1"/><rect x="14" y="13" width="4" height="6" rx="1"/></symbol>
+    <symbol id="i-implant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 4H9L8 3ZM9 7h6v3H9V7ZM10 10v11M14 10v11M10 14h4M10 17h4"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 6.3 9.2a8 8 0 1 0 11.4 0L12 2.7Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></symbol>
+  </svg>
+
+  <div class="demo-bar">نموذج تجريبي للعرض — الاسم والأرقام للتوضيح فقط</div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="logo"><svg><use href="#i-tooth"/></svg></span>
+        <span><strong>عيادة النور</strong><small>طب وجراحة الأسنان</small></span>
+      </a>
+      <nav class="links" aria-label="روابط الصفحة">
+        <a href="#services">الخدمات</a>
+        <a href="#visit">كيف تحجز</a>
+        <a href="#hours">أوقات الدوام</a>
+        <a href="#contact">الموقع والتواصل</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://wa.me/962790000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF" target="_blank" rel="noopener">
+        <svg><use href="#i-wa"/></svg>احجز موعدك
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <span class="eyebrow">رعاية أسنان لعائلتك</span>
+        <h1>ابتسامتك تبدأ من <em>عيادة النور</em></h1>
+        <p>رعاية هادئة ودقيقة من الفحص الأول حتى المتابعة — احجز موعدك برسالة واتساب واحدة.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://wa.me/962790000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF" target="_blank" rel="noopener">
+            <svg><use href="#i-wa"/></svg>احجز عبر واتساب
+          </a>
+          <a class="btn btn-ghost" href="tel:+962790000000">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>اتصل بنا
+          </a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item">
+            <span class="chip"><svg class="icon"><use href="#i-clock"/></svg></span>
+            <span><b>صباحًا ومساءً</b><span>مواعيد مرنة</span></span>
+          </div>
+          <div class="trust-item">
+            <span class="chip"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <span><b>تعقيم كامل</b><span>لكل أداة</span></span>
+          </div>
+          <div class="trust-item">
+            <span class="chip"><svg class="icon"><use href="#i-chat"/></svg></span>
+            <span><b>حجز بضغطة زر</b><span>عبر واتساب</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-main">
+          <svg class="rings" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="200" cy="200" r="80"/><circle cx="200" cy="200" r="125"/><circle cx="200" cy="200" r="170"/>
+          </svg>
+          <svg class="tooth" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-tooth"/></svg>
+        </div>
+        <div class="float-card fc-hours">
+          <span class="chip"><svg class="icon"><use href="#i-clock"/></svg></span>
+          <span><b>السبت – الخميس</b><span>9:00 ص – 9:00 م</span></span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="wrap reveal">
+      <div class="stats">
+        <div class="stat"><b>+12</b><span>سنة خبرة</span></div>
+        <div class="stat"><b>6</b><span>خدمات أساسية</span></div>
+        <div class="stat"><b>3 أيام</b><span>وتصير عالنت</span></div>
+        <div class="stat"><b>واتساب</b><span>حجز مباشر</span></div>
+      </div>
+    </div>
+
+    <section id="services" class="section-pad">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-kicker">خدماتنا</p>
+          <h2>كل ما تحتاجه أسنانك في مكان واحد</h2>
+          <p>من الفحص الروتيني إلى العلاجات التجميلية — بخطة واضحة وأسعار تُشرح قبل البدء.</p>
+        </div>
+        <div class="svc-grid">
+          <article class="svc reveal">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-sparkle"/></svg></div>
+            <h3>تنظيف وتلميع</h3>
+            <p>إزالة الجير والتصبغات والحفاظ على صحة اللثة.</p>
+          </article>
+          <article class="svc reveal">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-braces"/></svg></div>
+            <h3>تقويم الأسنان</h3>
+            <p>خطط تقويم شفافة أو معدنية تناسب عمرك وحالتك.</p>
+          </article>
+          <article class="svc reveal">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-implant"/></svg></div>
+            <h3>زراعة الأسنان</h3>
+            <p>زراعة آمنة بتخطيط دقيق وتعويض ثابت.</p>
+          </article>
+          <article class="svc reveal">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-drop"/></svg></div>
+            <h3>حشوات تجميلية</h3>
+            <p>حشوات بلون السن تحافظ على المظهر الطبيعي.</p>
+          </article>
+          <article class="svc reveal">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-sun"/></svg></div>
+            <h3>تبييض الأسنان</h3>
+            <p>تبييض احترافي بجلسة واحدة ونتيجة ملحوظة.</p>
+          </article>
+          <article class="svc reveal">
+            <div class="ico"><svg aria-hidden="true"><use href="#i-heart"/></svg></div>
+            <h3>أسنان الأطفال</h3>
+            <p>تعامل لطيف وبيئة مريحة تخلي الطفل يحب العيادة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="section-pad" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-kicker">كيف تحجز</p>
+          <h2>موعدك بثلاث خطوات بسيطة</h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">1</div>
+            <h3>اضغط «احجز عبر واتساب»</h3>
+            <p>بتفتح محادثة مع العيادة ورسالة جاهزة — ما بدك تكتب شي.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">2</div>
+            <h3>بنأكد الوقت المناسب</h3>
+            <p>منسألك عن اليوم والساعة اللي بتناسبك ومنأكدلك الحجز.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">3</div>
+            <h3>تعال موعدك</h3>
+            <p>بتوصل للعيادة، منستقبلك ومنبدأ الفحص مباشرة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours" class="section-pad" style="padding-top:0">
+      <div class="wrap info-grid">
+        <div class="panel reveal">
+          <h3><svg aria-hidden="true"><use href="#i-clock"/></svg>أوقات الدوام</h3>
+          <table class="hours-table">
+            <tr><td>السبت – الخميس</td><td>9:00 ص – 9:00 م</td></tr>
+            <tr><td>الجمعة</td><td class="closed">مغلق</td></tr>
+            <tr><td>العطل الرسمية</td><td class="closed">يُعلن مسبقًا</td></tr>
+          </table>
+          <p class="note">أوقات العرض قابلة للتعديل حسب دوام العيادة الفعلي.</p>
+        </div>
+        <div class="panel reveal" id="contact">
+          <h3><svg aria-hidden="true"><use href="#i-pin"/></svg>الموقع والتواصل</h3>
+          <div class="contact-row">
+            <span class="chip"><svg class="icon"><use href="#i-pin"/></svg></span>
+            <span><b>العنوان</b><span>الشارع الرئيسي — الطابق الأول</span></span>
+          </div>
+          <div class="contact-row">
+            <span class="chip"><svg class="icon"><use href="#i-phone"/></svg></span>
+            <span><b>الهاتف / واتساب</b><span dir="ltr">079 000 0000</span></span>
+          </div>
+          <div class="contact-row">
+            <span class="chip"><svg class="icon"><use href="#i-check"/></svg></span>
+            <span><b>الخريطة</b><span><a href="https://maps.google.com" target="_blank" rel="noopener">افتح الموقع في خرائط Google</a></span></span>
+          </div>
+          <p class="note">زر الحجز بفتح واتساب العيادة برسالة جاهزة: «مرحبًا، أريد حجز موعد».</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="final reveal" aria-labelledby="final-title">
+        <svg class="deco" aria-hidden="true"><use href="#i-tooth"/></svg>
+        <div>
+          <h2 id="final-title">جاهز تحجز موعدك؟</h2>
+          <p>رسالة واحدة على واتساب وبنحدد أحسن وقت إلك.</p>
+        </div>
+        <a class="btn btn-light" href="https://wa.me/962790000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF" target="_blank" rel="noopener">
+          <svg><use href="#i-wa"/></svg>احجز عبر واتساب
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>نموذج تجريبي — عيادة النور لطب الأسنان</span>
+      <span>صُمّم للعرض على الجوال والكمبيوتر</span>
+    </div>
+  </footer>
+
+  <div class="mobile-cta">
+    <a class="btn btn-primary" href="https://wa.me/962790000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF" target="_blank" rel="noopener">
+      <svg><use href="#i-wa"/></svg>احجز موعدك عبر واتساب
+    </a>
+  </div>
+
+  <script>
+    (function(){
+      document.documentElement.classList.add('js');
+      var noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var els = document.querySelectorAll('.reveal');
+      if (noMotion || !('IntersectionObserver' in window)) {
+        els.forEach(function(el){ el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function(el){ io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
